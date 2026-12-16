@@ -20,4 +20,7 @@ jobs:
       - name: Print the matrix
         run: |
           set -Eeuo pipefail
+          printf 'TERM=[%s] unset=%s\n' "${TERM-}" "${TERM+set}"
+          env | grep -E '^(TERM|LANG|LC_|COLORTERM|NO_COLOR|CI)=' || true
+          bash -c 'printf "bash TERM=[%s]\n" "${TERM-}"'
           python3 installer/tools/make-qr.py https://github.com/KibaLabsLLC/KibaDE
