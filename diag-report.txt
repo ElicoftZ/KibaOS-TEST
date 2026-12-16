@@ -1,0 +1,139 @@
+===== test-tui-render =====
+exit 1
+test-tui-render: the same journal rendered differently from a different directory
+--- last lines ---
+test-tui-render: the same journal rendered differently from a different directory
+===== test-tui-plain =====
+exit 1
+test-tui-plain: plain mode has leaked into the framed rendering
+--- last lines ---
+test-tui-plain: plain mode has leaked into the framed rendering
+===== test-tui-width =====
+exit 1
+test-tui-width: a 80 column terminal drew a 0 column frame, expected 68
+test-tui-width: a 100 column terminal drew a 0 column frame, expected 88
+test-tui-width: a 120 column terminal drew a 0 column frame, expected 100
+test-tui-width: a 200 column terminal drew a 0 column frame, expected 100
+test-tui-width: at 100 columns the frame sits 0 from the left, centred is 50
+test-tui-width: at 100 columns, 21 rows do not start at the margin
+test-tui-width: at 140 columns the frame sits 0 from the left, centred is 70
+test-tui-width: at 140 columns, 20 rows do not start at the margin
+test-tui-width: a 40 column terminal produced a 0 column frame
+test-tui-width: an explicit width of 88 drew 0 columns
+test-tui-width: a 120 column terminal drew 0 split rows, so there is no second pane
+test-tui-width: the split is closed by 0 tee'd rules, expected one above and one below
+test-tui-width: the divider sits in 0 different columns down the screen, expected 1
+test-tui-width: the detail pane drew 0 characters, so it is empty
+--- last lines ---
+test-tui-width: at 140 columns the frame sits 0 from the left, centred is 70
+test-tui-width: at 140 columns, 20 rows do not start at the margin
+test-tui-width: a 40 column terminal produced a 0 column frame
+test-tui-width: an explicit width of 88 drew 0 columns
+test-tui-width: a 120 column terminal drew 0 split rows, so there is no second pane
+test-tui-width: the split is closed by 0 tee'd rules, expected one above and one below
+test-tui-width: the divider sits in 0 different columns down the screen, expected 1
+test-tui-width: the detail pane drew 0 characters, so it is empty
+===== test-tui-keys =====
+exit 1
+test-tui-keys: 120 columns measured as '100 10 0', expected '100 10 1'
+--- last lines ---
+test-tui-keys: 120 columns measured as '100 10 0', expected '100 10 1'
+===== test-qr =====
+exit 1
+test-qr: the committed matrix does not decode to its own URL
+test-qr: the code has 0 solid rows, so its quiet zone is dark
+--- last lines ---
+the committed matrix is not what the generator produces
+test-qr: the committed matrix does not decode to its own URL
+test-qr: the code has 0 solid rows, so its quiet zone is dark
+===== test-accessibility =====
+exit 1
+test-accessibility: the welcome screen does not say the accessibility key exists
+test-accessibility: the progress screen draws no aurora to begin with
+test-accessibility: the gate does not say the spelling key exists
+--- last lines ---
+test-accessibility: the welcome screen does not say the accessibility key exists
+test-accessibility: the progress screen draws no aurora to begin with
+test-accessibility: the gate does not say the spelling key exists
+===== test-greyscale =====
+exit 1
+test-greyscale: a finished stage has no mark, so with no colour it reads as not started
+test-greyscale: the running stage has no mark, so with no colour it reads as not started
+test-greyscale: the progress bar does not distinguish filled from empty without colour
+--- last lines ---
+test-greyscale: a finished stage has no mark, so with no colour it reads as not started
+test-greyscale: the running stage has no mark, so with no colour it reads as not started
+test-greyscale: the progress bar does not distinguish filled from empty without colour
+===== test-tui-flow =====
+exit 1
+test-tui-flow: the first question does not offer back to the network page
+--- last lines ---
+test-tui-flow: the first question does not offer back to the network page
+===== test-gui-theme =====
+exit 1
+test-gui-theme: the secondary ramp is at hue 261.9, which is not the ink hue at 265.3
+--- last lines ---
+installer GUI theme test: skipping artifact reproduction (design toolchain absent); checking the committed tree
+test-gui-theme: the secondary ramp is at hue 261.9, which is not the ink hue at 265.3
+===== test-wallpapers =====
+exit 1
+test-wallpapers: theme.css:196: a rule for the sheet is not scoped under .kibaos-grounded, so it would paint with no photograph behind it
+--- last lines ---
+wallpaper-manifest: needs Pillow and numpy
+test-wallpapers: theme.css:196: a rule for the sheet is not scoped under .kibaos-grounded, so it would paint with no photograph behind it
+installer wallpaper test: SKIP (No module named 'cairo')
+installer wallpaper test: SKIP the gate (1)
+installer wallpaper test: SKIP the manifest re-run (No module named 'numpy')
+===== test-progress-wait =====
+exit 1
+line 1 does not close the frame: 'KibaOS'
+line 2 is 10 columns, frame is 6
+line 2 does not close the frame: 'Installing'
+line 3 is 19 columns, frame is 6
+test-progress-wait: the progress screen does not fit a 16 row console
+line 1 does not close the frame: 'KibaOS'
+line 2 is 10 columns, frame is 6
+line 2 does not close the frame: 'Installing'
+line 3 is 58 columns, frame is 6
+test-progress-wait: the game screen does not fit a 16 row console
+line 1 does not close the frame: 'KibaOS'
+line 2 is 10 columns, frame is 6
+line 2 does not close the frame: 'Installing'
+line 3 is 19 columns, frame is 6
+test-progress-wait: the progress screen does not fit a 18 row console
+line 1 does not close the frame: 'KibaOS'
+line 2 is 10 columns, frame is 6
+line 2 does not close the frame: 'Installing'
+line 3 is 58 columns, frame is 6
+test-progress-wait: the game screen does not fit a 18 row console
+line 1 does not close the frame: 'KibaOS'
+line 2 is 10 columns, frame is 6
+line 2 does not close the frame: 'Installing'
+line 3 is 19 columns, frame is 6
+test-progress-wait: the progress screen does not fit a 20 row console
+line 1 does not close the frame: 'KibaOS'
+line 2 is 10 columns, frame is 6
+line 2 does not close the frame: 'Installing'
+line 3 is 58 columns, frame is 6
+test-progress-wait: the game screen does not fit a 20 row console
+--- last lines ---
+test-progress-wait: the two front ends disagree: text , graphical 41
+test-progress-wait: the progress footer is 20 columns wide in a 68 column frame
+test-progress-wait: the game footer is 35 columns wide in a 68 column frame
+test-progress-wait: the 2048 footer is 33 columns wide in a 68 column frame
+test-progress-wait: the watch footer is 30 columns wide in a 68 column frame
+test-progress-wait: the picker opens with 'Read ' rather than the four that ask nothing
+test-progress-wait: the picker offers 'Read' after the games, so 'Read ' walks somebody past a game to reach it
+test-progress-wait: the picker interleaves its games as 'Read '
+===== test-progress-motion =====
+exit 1
+--- last lines ---
+the finishing mark went 'DDDDDDDD', not '..oo++++'
+===== test-download-rate =====
+exit 1
+test-download-rate.sh: line 175 gave up: grep -q '▁▆▇▇▃▂█' "$TMP/screen.out"
+--- last lines ---
+test-download-rate.sh: line 175 gave up: grep -q '▁▆▇▇▃▂█' "$TMP/screen.out"
+measured hue/chroma: {'mark': (262.74811649586, 0.14886569288128895), 'ink': (263.02172704040476, 0.10644708221632637)}
+samples mark: (81, 127, 219) ink: (0, 16, 72)
+hex mark: #517fdb ink: #001048
