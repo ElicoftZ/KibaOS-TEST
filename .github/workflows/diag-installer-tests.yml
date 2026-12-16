@@ -1,0 +1,61 @@
+# One run only: repeat the installer tests that fail in CI and keep the lines
+# that say why. A push to diag/run1 starts it, so it needs no sign-in to start.
+#
+# The report lands on diag-report, a branch no push trigger names, because an
+# artifact needs a signed-in download and the raw file does not.
+name: Diagnose the failing installer tests
+
+on:
+  push:
+    branches:
+      - 'diag/run1'
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  diagnose:
+    name: Run the failing installer tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Install the packages the suite needs
+        run: ci/run.sh setup-ubuntu
+      - name: Install the filesystem tools the dry run names
+        run: sudo apt-get install -y -q --no-install-recommends btrfs-progs gdisk cryptsetup-bin mdadm
+      - name: Run the failing tests and keep what they said
+        run: |
+          set +e
+          report=/tmp/report.txt
+          : >"$report"
+          for t in test-tui-render test-tui-plain test-tui-width test-tui-keys \
+                   test-qr test-accessibility test-greyscale test-tui-flow \
+                   test-gui-theme test-wallpapers test-progress-wait \
+                   test-progress-motion test-download-rate; do
+            printf '===== %s =====\n' "$t" >>"$report"
+            bash "installer/tests/$t.sh" >"/tmp/$t.out" 2>&1
+            printf 'exit %s\n' "$?" >>"$report"
+            grep -E 'test-[a-z]|gave up|Traceback|No such file|not found|line [0-9]+' "/tmp/$t.out" |
+              head -30 >>"$report"
+            printf -- '--- last lines ---\n' >>"$report"
+            tail -8 "/tmp/$t.out" >>"$report"
+          done
+          wc -c "$report"
+          tail -c 12000 "$report"
+      - name: Commit the report
+        run: |
+          set -Eeuo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin
+          git checkout -B diag-report origin/main
+          cp /tmp/report.txt diag-report.txt
+          git add diag-report.txt
+          git commit -m "diag: the failing installer tests and their output"
+          git push origin diag-report
