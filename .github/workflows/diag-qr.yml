@@ -1,0 +1,23 @@
+# One run only: print the QR matrix the generator makes for the URL the
+# help screen shows, so it can replace the committed one that decodes to
+# something else.
+name: Print the regenerated help QR matrix
+
+on:
+  push:
+    branches:
+      - 'diag/run2'
+
+permissions:
+  contents: read
+
+jobs:
+  qr:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Print the matrix
+        run: |
+          set -Eeuo pipefail
+          python3 installer/tools/make-qr.py https://github.com/KibaLabsLLC/KibaDE
