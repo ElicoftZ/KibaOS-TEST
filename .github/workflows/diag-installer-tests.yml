@@ -48,6 +48,23 @@ jobs:
           done
           wc -c "$report"
           tail -c 12000 "$report"
+      - name: Measure the brand the way the generator measures it
+        run: |
+          set -Eeuo pipefail
+          sudo apt-get install -y -q --no-install-recommends python3-pil
+          python3 - <<'PY' >> /tmp/report.txt
+          import importlib.util
+          spec = importlib.util.spec_from_file_location(
+              "gen", "installer/tools/generate-theme.py")
+          gen = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(gen)
+          print("measured hue/chroma:", gen.measure_brand())
+          from PIL import Image
+          mark = gen.sample_mark(Image.open(gen.MARK).convert("RGBA"))
+          ink = gen.sample_ink(Image.open(gen.LOCKUP).convert("RGB"))
+          print("samples mark:", mark, "ink:", ink)
+          print("hex mark: #%02x%02x%02x ink: #%02x%02x%02x" % (*mark, *ink))
+          PY
       - name: Commit the report
         run: |
           set -Eeuo pipefail
