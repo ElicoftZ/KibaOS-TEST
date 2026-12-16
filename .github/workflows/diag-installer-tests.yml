@@ -52,7 +52,7 @@ jobs:
         run: |
           set -Eeuo pipefail
           sudo apt-get install -y -q --no-install-recommends python3-pil
-          python3 - <<'PY' >> /tmp/report.txt
+          python3 - <<'PY' | tee -a /tmp/report.txt
           import importlib.util
           spec = importlib.util.spec_from_file_location(
               "gen", "installer/tools/generate-theme.py")
@@ -75,4 +75,4 @@ jobs:
           cp /tmp/report.txt diag-report.txt
           git add diag-report.txt
           git commit -m "diag: the failing installer tests and their output"
-          git push origin diag-report
+          git push --force origin diag-report
